@@ -11,6 +11,7 @@ from .config import get_settings
 from .database import get_connection, init_db, utc_now_iso
 from .exceptions import ConflictError, DomainError, ForbiddenError, UnauthorizedError
 from .schemas import AuthTokenResponse, UserLoginRequest, UserRegisterRequest, UserResponse
+from .routers import bookings as bookings_router
 from .routers import events as events_router
 from .security import (
     create_access_token,
@@ -132,6 +133,7 @@ def create_app(
         return UserResponse(**current_user)
 
     application.include_router(events_router.router)
+    application.include_router(bookings_router.router)
 
     return application
 
