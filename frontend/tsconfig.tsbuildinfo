@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/adminpanel.tsx","./src/components/authview.tsx","./src/components/eventsdashboard.tsx","./src/components/mybookingsview.tsx"],"version":"5.9.3"}
