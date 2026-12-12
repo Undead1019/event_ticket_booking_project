@@ -49,8 +49,8 @@ def client(tmp_path, monkeypatch):
     from app.database import init_db
     from app.main import create_app
 
-    init_db(str(db_file), seed_defaults=True)
-    app = create_app(db_path=str(db_file), seed_defaults=False)
+    init_db(str(db_file), seed_defaults=True, seed_sample_events=False)
+    app = create_app(db_path=str(db_file), seed_defaults=False, seed_sample_events=False)
     return SyncASGIClient(app)
 
 
