@@ -11,6 +11,7 @@ from .config import get_settings
 from .database import get_connection, init_db, utc_now_iso
 from .exceptions import ConflictError, DomainError, ForbiddenError, UnauthorizedError
 from .schemas import AuthTokenResponse, UserLoginRequest, UserRegisterRequest, UserResponse
+from .routers import events as events_router
 from .security import (
     create_access_token,
     get_app_db_path,
@@ -129,6 +130,8 @@ def create_app(
     @application.get("/api/auth/me", response_model=UserResponse)
     def me(current_user: Annotated[dict, Depends(get_current_user)]) -> UserResponse:
         return UserResponse(**current_user)
+
+    application.include_router(events_router.router)
 
     return application
 
